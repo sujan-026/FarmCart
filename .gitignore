@@ -39,3 +39,22 @@ yarn-error.*
 # generated native folders
 /ios
 /android
+
+
+.add_ai_fields_to_products.sql
+.populate_sample_data.sql
+.supabase_schema.sql
+.supabase_config.md
+.supabase_config.md
+database_integration_guide.md
+integration_summary.md
+setup_supabase.md
+.env
+.env.example
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.gemini_ai_setup.md
+
+.expo

@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "FarmRetailApp",
-    "slug": "FarmRetailApp",
+    "name": "FarmRetail",
+    "slug": "farmretailapp",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -10,20 +10,55 @@
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
+      "backgroundColor": "#2E7D32"
     },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "This app uses location to provide weather data and crop recommendations for farmers.",
+        "NSCameraUsageDescription": "This app uses the camera to analyze crop quality using AI.",
+        "NSPhotoLibraryUsageDescription": "This app needs access to photo library to select crop images for analysis."
+      }
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
+        "backgroundColor": "#2E7D32"
       },
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION",
+        "CAMERA",
+        "READ_EXTERNAL_STORAGE",
+        "WRITE_EXTERNAL_STORAGE"
+      ],
       "edgeToEdgeEnabled": true
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "plugins": [
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "Allow FarmRetail to use your location to provide weather data and crop recommendations."
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow FarmRetail to access your camera to analyze crop quality."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow FarmRetail to access your photos to select crop images for analysis."
+        }
+      ]
+    ]
   }
 }
